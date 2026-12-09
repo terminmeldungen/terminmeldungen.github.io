@@ -10,15 +10,9 @@
     return;
   }
   const steps=[...form.querySelectorAll("[data-step]")];
-  const next=byId("report-next"),back=byId("report-back"),preview=byId("report-preview");
-  const ocrStatus=byId("report-ocr-status");
-  const removeImage=byId("report-remove-image");
-  const screenshot=form.elements.screenshot;
-  const customerFields={customer:"Name",postal:"PLZ",day:"Datum"};
+  const next=byId("report-next"),back=byId("report-back");
   let step=0;
   let id=crypto.randomUUID();
-  let objectUrl="";
-  let screenshotVersion=0;
   function showStep(index,focus=true){
     step=index;
     steps.forEach((section,i)=>{section.hidden=i!==index;});
@@ -41,50 +35,6 @@
     byId("report-note-label").textContent=required ? "Pflichtfeld" : "optional";
   }
   form.elements.reason.onchange=syncNote;
-  function showScreenshot(){
-    const file=screenshot.files[0];
-    const valid=!file || (file.size<=5*1024*1024 && /\.(png|jpe?g|webp)$/i.test(file.name));
-    screenshot.setCustomValidity(valid ? "" : "Wähle ein Bild als PNG, JPG oder WebP mit höchstens 5 MB.");
-    if(objectUrl)URL.revokeObjectURL(objectUrl);
-    objectUrl=file && valid ? URL.createObjectURL(file) : "";
-    preview.hidden=!objectUrl;
-    removeImage.hidden=!file;
-    if(objectUrl)preview.src=objectUrl;else preview.removeAttribute("src");
-    return file && valid ? file : null;
-  }
-  screenshot.onchange=async()=>{
-    const version=++screenshotVersion;
-    const file=showScreenshot();
-    ocrStatus.textContent="";
-    if(!file){
-      if(screenshot.files.length)screenshot.reportValidity();
-      return;
-    }
-    ocrStatus.textContent="Screenshot wird gelesen …";
-    try {
-      const fields=await window.calendarScreenshot.recognize(file);
-      if(version!==screenshotVersion)return;
-      const filled=[];
-      for(const [key,label] of Object.entries(customerFields)){
-        if(fields[key] && !form.elements[key].value.trim()){
-          form.elements[key].value=fields[key];
-          filled.push(label);
-        }
-      }
-      ocrStatus.textContent=filled.length
-        ? "Übernommen: "+filled.join(", ")+". "+(fields.dayInferred && filled.includes("Datum") ? "Das Jahr ist ein Vorschlag. " : "")+"Bitte prüfen und fehlende Angaben ergänzen."
-        : "Keine weiteren Angaben sicher erkannt. Du kannst die Felder von Hand ausfüllen.";
-    } catch {
-      if(version===screenshotVersion)ocrStatus.textContent="Der Screenshot konnte nicht gelesen werden. Du kannst die Angaben von Hand eintragen.";
-    }
-  };
-  removeImage.onclick=()=>{
-    screenshotVersion++;
-    screenshot.value="";
-    showScreenshot();
-    ocrStatus.textContent="";
-    screenshot.focus();
-  };
   back.onclick=()=>showStep(step-1);
   form.onsubmit=async event=>{
     event.preventDefault();
@@ -104,10 +54,7 @@
       const response=await fetch("https://gaoihgqhnoooljlfhxgw.supabase.co/functions/v1/terminmeldung",{method:"POST",body:payload});
       const result=await response.json();
       if(!response.ok || !result.submitted)throw Error(result.error||"Meldung konnte nicht gesendet werden.");
-      screenshotVersion++;
       form.reset();
-      showScreenshot();
-      ocrStatus.textContent="";
       form.hidden=true;
       again.hidden=false;
       status.textContent="Danke. Deine Meldung ist im Postfach für Absagen eingegangen.";

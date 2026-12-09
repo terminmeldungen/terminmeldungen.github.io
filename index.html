@@ -5,8 +5,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>Nicht stattgefundenen Termin melden · My Solar Express</title>
 <link rel="stylesheet" href="terminfunnel.css?v=1">
-<script src="kalender-ocr.js?v=2" defer></script>
-<script src="terminmeldung.js?v=4" defer></script>
+<script src="terminmeldung.js?v=5" defer></script>
 </head>
 <body>
 <main class="report-funnel">
@@ -16,27 +15,19 @@
     <form id="report-form" novalidate hidden>
       <div class="funnel-progress" id="funnel-progress" aria-label="Fortschritt">
         <p id="funnel-indicator" aria-live="polite"></p>
-        <progress value="1" max="3" aria-labelledby="funnel-indicator"></progress>
+        <progress value="1" max="2" aria-labelledby="funnel-indicator"></progress>
       </div>
       <section data-step aria-labelledby="reporter-title">
         <h2 id="reporter-title" tabindex="-1">Wer meldet den Termin?</h2>
         <label>Dein Name <input name="reporter" maxlength="120" minlength="2" autocomplete="name" placeholder="z. B. Max Müller" required></label>
       </section>
       <section data-step aria-labelledby="customer-title" hidden>
-        <h2 id="customer-title" tabindex="-1">Um welchen Kunden geht es?</h2>
-        <label>Screenshot des Kalendereintrags <span>optional</span><input name="screenshot" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" aria-describedby="report-screenshot-hint report-ocr-status"></label>
-        <p id="report-screenshot-hint" class="funnel-hint">Zeige möglichst nur den betroffenen Termin. Name, PLZ und Datum werden auf diesem Gerät erkannt. Der Screenshot wird mit der Meldung mitgeschickt. PNG, JPG oder WebP bis 5 MB.</p>
-        <p id="report-ocr-status" class="funnel-hint" role="status"></p>
-        <img id="report-preview" alt="Vorschau des ausgewählten Screenshots" hidden>
-        <button id="report-remove-image" class="secondary" type="button" hidden>Screenshot entfernen</button>
+        <h2 id="customer-title" tabindex="-1">Um welchen Termin geht es?</h2>
         <label>Vor- und Nachname des Kunden <input name="customer" autocomplete="off" maxlength="120" minlength="2" required></label>
         <div class="funnel-grid">
           <label>PLZ <span>optional</span><input name="postal" inputmode="numeric" pattern="[0-9]{5}" maxlength="5"></label>
           <label>Termin am <span>optional</span><input name="day" type="date"></label>
         </div>
-      </section>
-      <section data-step aria-labelledby="reason-title" hidden>
-        <h2 id="reason-title" tabindex="-1">Was ist passiert?</h2>
         <label>Grund <select name="reason" required>
           <option value="">Bitte auswählen</option><option value="Abgesagt">Kunde hat abgesagt</option>
           <option value="Nicht erschienen">Kunde ist nicht erschienen</option>
