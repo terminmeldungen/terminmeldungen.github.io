@@ -5,7 +5,8 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>Nicht stattgefundenen Termin melden · My Solar Express</title>
 <link rel="stylesheet" href="terminfunnel.css?v=1">
-<script src="terminmeldung.js?v=2" defer></script>
+<script src="kalender-ocr.js?v=1" defer></script>
+<script src="terminmeldung.js?v=3" defer></script>
 </head>
 <body>
 <main class="report-funnel">
@@ -23,6 +24,11 @@
       </section>
       <section data-step aria-labelledby="customer-title" hidden>
         <h2 id="customer-title" tabindex="-1">Um welchen Kunden geht es?</h2>
+        <label>Screenshot des Kalendereintrags <span>optional</span><input name="screenshot" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" aria-describedby="report-screenshot-hint report-ocr-status"></label>
+        <p id="report-screenshot-hint" class="funnel-hint">Zeige möglichst nur den betroffenen Termin. Name, PLZ und Datum werden auf diesem Gerät erkannt. Der Screenshot wird mit der Meldung mitgeschickt. PNG, JPG oder WebP bis 5 MB.</p>
+        <p id="report-ocr-status" class="funnel-hint" role="status"></p>
+        <img id="report-preview" alt="Vorschau des ausgewählten Screenshots" hidden>
+        <button id="report-remove-image" class="secondary" type="button" hidden>Screenshot entfernen</button>
         <label>Vor- und Nachname des Kunden <input name="customer" autocomplete="off" maxlength="120" minlength="2" required></label>
         <div class="funnel-grid">
           <label>PLZ <span>optional</span><input name="postal" inputmode="numeric" pattern="[0-9]{5}" maxlength="5"></label>
@@ -37,9 +43,6 @@
           <option value="Verschoben">Termin wurde verschoben</option><option>Sonstiges</option>
         </select></label>
         <label>Details zum Grund <span id="report-note-label">optional</span><textarea name="note" rows="3" maxlength="1000"></textarea></label>
-        <label>Screenshot <span>optional</span><input name="screenshot" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp"></label>
-        <p class="funnel-hint">PNG, JPG oder WebP bis 5 MB.</p>
-        <img id="report-preview" alt="Vorschau des ausgewählten Screenshots" hidden>
       </section>
       <div class="funnel-actions">
         <button id="report-back" class="secondary" type="button" hidden>Zurück</button>
