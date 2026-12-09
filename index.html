@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>Nicht stattgefundenen Termin melden · My Solar Express</title>
-<link rel="stylesheet" href="terminfunnel.css?v=1">
-<script src="terminmeldung.js?v=5" defer></script>
+<link rel="stylesheet" href="terminfunnel.css?v=2">
+<script src="terminmeldung.js?v=6" defer></script>
 </head>
 <body>
 <main class="report-funnel">
@@ -26,14 +26,22 @@
         <label>Vor- und Nachname des Kunden <input name="customer" autocomplete="off" maxlength="120" minlength="2" required></label>
         <div class="funnel-grid">
           <label>PLZ <span>optional</span><input name="postal" inputmode="numeric" pattern="[0-9]{5}" maxlength="5"></label>
-          <label>Termin am <span>optional</span><input name="day" type="date"></label>
+          <label>Termin sollte stattfinden am <span>optional</span><input name="day" type="date"></label>
         </div>
-        <label>Grund <select name="reason" required>
-          <option value="">Bitte auswählen</option><option value="Abgesagt">Kunde hat abgesagt</option>
-          <option value="Nicht erschienen">Kunde ist nicht erschienen</option>
-          <option value="Verschoben">Termin wurde verschoben</option><option>Sonstiges</option>
-        </select></label>
-        <label>Details zum Grund <span id="report-note-label">optional</span><textarea name="note" rows="3" maxlength="1000"></textarea></label>
+        <label>Warum hat der Termin nicht stattgefunden? <textarea name="note" rows="3" maxlength="850" required></textarea></label>
+        <label class="funnel-choice funnel-confirmation">
+          <input name="noFault" type="checkbox" required>
+          Ich bestätige, dass der Termin ohne mein Verschulden nicht zustande gekommen ist.
+        </label>
+        <fieldset class="funnel-question">
+          <legend>Möchtest du, dass das Gespräch nachgehört und auf Qualität geprüft wird?</legend>
+          <div class="funnel-choices">
+            <label class="funnel-choice"><input type="radio" name="qualityReview" value="Ja" required> Ja</label>
+            <label class="funnel-choice"><input type="radio" name="qualityReview" value="Nein" required> Nein</label>
+          </div>
+        </fieldset>
+        <label>Screenshot oder Bild anhängen <span>optional</span><input name="screenshot" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" aria-describedby="report-attachment-hint"></label>
+        <p id="report-attachment-hint" class="funnel-hint">PNG, JPG oder WebP bis 5 MB.</p>
       </section>
       <div class="funnel-actions">
         <button id="report-back" class="secondary" type="button" hidden>Zurück</button>

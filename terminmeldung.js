@@ -29,22 +29,37 @@
     }
     return null;
   }
-  function syncNote(){
-    const required=form.elements.reason.value==="Sonstiges";
-    form.elements.note.required=required;
-    byId("report-note-label").textContent=required ? "Pflichtfeld" : "optional";
+  const reason=form.elements.note;
+  const screenshot=form.elements.screenshot;
+  function validateReason(){
+    reason.setCustomValidity(reason.value.trim() ? "" : "Bitte beschreibe den Grund.");
   }
-  form.elements.reason.onchange=syncNote;
+  reason.oninput=validateReason;
+  screenshot.onchange=()=>{
+    const file=screenshot.files[0];
+    const valid=!file || (file.size<=5*1024*1024 && /\.(png|jpe?g|webp)$/i.test(file.name));
+    screenshot.setCustomValidity(valid ? "" : "Wähle ein Bild als PNG, JPG oder WebP mit höchstens 5 MB.");
+    if(!valid)screenshot.reportValidity();
+  };
   back.onclick=()=>showStep(step-1);
   form.onsubmit=async event=>{
     event.preventDefault();
-    syncNote();
+    if(step===steps.length-1)validateReason();
     const invalid=validation(step);
     if(invalid){invalid.reportValidity();return;}
     if(step<steps.length-1){showStep(step+1);return;}
     const issue=steps.map((_,index)=>validation(index)).findIndex(Boolean);
     if(issue>=0){showStep(issue);validation(issue)?.reportValidity();return;}
     const payload=new FormData(form);
+    // Keep the existing intake category and send the free text and answers in the report details.
+    payload.set("reason","Sonstiges");
+    payload.set("note",[
+      "Grund: "+reason.value.trim(),
+      "Ohne eigenes Verschulden: bestätigt.",
+      "Qualitätsprüfung des Gesprächs gewünscht: "+payload.get("qualityReview")+".",
+    ].join("\n\n"));
+    payload.delete("noFault");
+    payload.delete("qualityReview");
     payload.set("linkToken",token);
     payload.set("id",id);
     const controls=[...form.elements];
@@ -66,7 +81,6 @@
     id=crypto.randomUUID();
     again.hidden=true;
     form.hidden=false;
-    syncNote();
     showStep(0);
   };
   form.hidden=false;
