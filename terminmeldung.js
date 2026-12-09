@@ -31,10 +31,26 @@
   }
   const reason=form.elements.note;
   const screenshot=form.elements.screenshot;
-  function validateReason(){
+  const qualityReason=form.elements.qualityReason;
+  const qualityRequested=()=>form.elements.qualityReview.value==="Ja";
+  function validateDetails(){
     reason.setCustomValidity(reason.value.trim() ? "" : "Bitte beschreibe den Grund.");
+    let message="";
+    if(qualityRequested()){
+      if(!qualityReason.value.trim())message="Bitte erkläre kurz, warum das Gespräch nachgehört werden sollte.";
+      else if(reason.value.trim().length+qualityReason.value.trim().length>850)message="Der Grund und diese Begründung dürfen zusammen höchstens 850 Zeichen lang sein.";
+    }
+    qualityReason.setCustomValidity(message);
   }
-  reason.oninput=validateReason;
+  function syncQualityReason(){
+    const show=qualityRequested();
+    byId("report-quality-reason").hidden=!show;
+    qualityReason.disabled=!show;
+    validateDetails();
+  }
+  reason.oninput=validateDetails;
+  qualityReason.oninput=validateDetails;
+  for(const choice of form.elements.qualityReview)choice.onchange=syncQualityReason;
   screenshot.onchange=()=>{
     const file=screenshot.files[0];
     const valid=!file || (file.size<=5*1024*1024 && /\.(png|jpe?g|webp)$/i.test(file.name));
@@ -44,7 +60,7 @@
   back.onclick=()=>showStep(step-1);
   form.onsubmit=async event=>{
     event.preventDefault();
-    if(step===steps.length-1)validateReason();
+    if(step===steps.length-1)validateDetails();
     const invalid=validation(step);
     if(invalid){invalid.reportValidity();return;}
     if(step<steps.length-1){showStep(step+1);return;}
@@ -53,16 +69,19 @@
     const payload=new FormData(form);
     // Keep the existing intake category and send the free text and answers in the report details.
     payload.set("reason","Sonstiges");
-    payload.set("note",[
+    const details=[
       "Grund: "+reason.value.trim(),
       "Ohne eigenes Verschulden: bestätigt.",
       "Qualitätsprüfung des Gesprächs gewünscht: "+payload.get("qualityReview")+".",
-    ].join("\n\n"));
+    ];
+    if(qualityRequested())details.push("Warum das Gespräch nachgehört werden sollte: "+qualityReason.value.trim());
+    payload.set("note",details.join("\n\n"));
     payload.delete("noFault");
     payload.delete("qualityReview");
+    payload.delete("qualityReason");
     payload.set("linkToken",token);
     payload.set("id",id);
-    const controls=[...form.elements];
+    const controls=[...form.elements].filter(control=>!control.disabled);
     controls.forEach(control=>{control.disabled=true;});
     status.textContent="Meldung wird gesendet …";
     try {
@@ -75,7 +94,10 @@
       status.textContent="Danke. Deine Meldung ist im Postfach für Absagen eingegangen.";
       again.focus();
     } catch(error){status.textContent=error.message;}
-    finally{controls.forEach(control=>{control.disabled=false;});}
+    finally{
+      controls.forEach(control=>{control.disabled=false;});
+      syncQualityReason();
+    }
   };
   again.onclick=()=>{
     id=crypto.randomUUID();

@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>Nicht stattgefundenen Termin melden · My Solar Express</title>
 <link rel="stylesheet" href="terminfunnel.css?v=2">
-<script src="terminmeldung.js?v=6" defer></script>
+<script src="terminmeldung.js?v=7" defer></script>
 </head>
 <body>
 <main class="report-funnel">
@@ -40,8 +40,9 @@
             <label class="funnel-choice"><input type="radio" name="qualityReview" value="Nein" required> Nein</label>
           </div>
         </fieldset>
+        <label id="report-quality-reason" hidden>Warum sollte das Gespräch nachgehört werden? <textarea name="qualityReason" rows="3" maxlength="850" required disabled></textarea></label>
         <label>Screenshot oder Bild anhängen <span>optional</span><input name="screenshot" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" aria-describedby="report-attachment-hint"></label>
-        <p id="report-attachment-hint" class="funnel-hint">PNG, JPG oder WebP bis 5 MB.</p>
+        <p id="report-attachment-hint" class="funnel-hint">Das Bild wird nur als Anhang mitgeschickt. PNG, JPG oder WebP bis 5 MB.</p>
       </section>
       <div class="funnel-actions">
         <button id="report-back" class="secondary" type="button" hidden>Zurück</button>
