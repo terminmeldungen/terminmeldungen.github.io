@@ -72,7 +72,7 @@
         }
       }
       ocrStatus.textContent=filled.length
-        ? "Übernommen: "+filled.join(", ")+". Bitte prüfen und fehlende Angaben ergänzen."
+        ? "Übernommen: "+filled.join(", ")+". "+(fields.dayInferred && filled.includes("Datum") ? "Das Jahr ist ein Vorschlag. " : "")+"Bitte prüfen und fehlende Angaben ergänzen."
         : "Keine weiteren Angaben sicher erkannt. Du kannst die Felder von Hand ausfüllen.";
     } catch {
       if(version===screenshotVersion)ocrStatus.textContent="Der Screenshot konnte nicht gelesen werden. Du kannst die Angaben von Hand eintragen.";
