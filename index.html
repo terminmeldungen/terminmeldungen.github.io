@@ -25,8 +25,8 @@
         <h2 id="customer-title" tabindex="-1">Um welchen Termin geht es?</h2>
         <label>Vor- und Nachname des Kunden <input name="customer" autocomplete="off" maxlength="120" minlength="2" required></label>
         <div class="funnel-grid">
-          <label>PLZ <span>optional</span><input name="postal" inputmode="numeric" pattern="[0-9]{5}" maxlength="5"></label>
-          <label>Termin sollte stattfinden am <span>optional</span><input name="day" type="date"></label>
+          <label>PLZ <input name="postal" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required></label>
+          <label>Termin sollte stattfinden am <input name="day" type="date" required></label>
         </div>
         <label>Warum hat der Termin nicht stattgefunden? <textarea name="note" rows="3" maxlength="850" required></textarea></label>
         <label class="funnel-choice funnel-confirmation">
